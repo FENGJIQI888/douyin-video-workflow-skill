@@ -1,4 +1,4 @@
 # Storyboard
 
-| Time | Narration | Visual | Motion | Caption | Sound |
-|---|---|---|---|---|---|
+| Spoken keyword | Keyword frame | Visual | HyperFrames entrance frame | ChatCut SFX frame | Error | Caption |
+|---|---:|---|---:|---:|---:|---|

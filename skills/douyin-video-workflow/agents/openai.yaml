@@ -1,4 +1,4 @@
 interface:
   display_name: "短视频工作流"
-  short_description: "把文稿或素材转成可验证、可迭代、可发布的中文短视频"
+  short_description: "用 ChatCut 时间线与 HyperFrames 逐词动效制作严格验收的中文短视频"
   default_prompt: "Use $douyin-video-workflow to create or continue a verified narrated short-video project."

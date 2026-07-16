@@ -1,8 +1,8 @@
 # Douyin Video Workflow Skill
 
-A reusable Codex Skill for turning manuscripts, links, source packages, or existing cuts into structured and technically verified Chinese narrated short-video projects.
+A strict Codex Skill for turning manuscripts, links, source packages, or existing cuts into structured and technically verified Chinese narrated short-video projects using ChatCut and HyperFrames.
 
-The repository contains no personal media, credentials, provider keys, or fixed user directories. Editing, TTS, motion-graphics, and image-generation providers are optional; the workflow selects from tools available to the user.
+The repository contains no personal media, credentials, provider keys, or fixed user directories. ChatCut and HyperFrames are mandatory production dependencies. If either is unavailable, the Skill stops and asks whether the user wants to install it; it never silently creates a lower-quality fallback.
 
 ## Features
 
@@ -12,6 +12,10 @@ The repository contains no personal media, credentials, provider keys, or fixed 
 - Non-destructive versioning and cleanup boundaries
 - FFmpeg-based stream, decode, silence, and loudness evidence
 - Non-overwriting numbered delivery copies
+- ChatCut editable timeline as a completion gate
+- HyperFrames keyword-timed motion as a completion gate
+- Item-by-item entrances with synchronized sound effects within three frames
+- Fail-closed environment checks with user-approved installation only
 
 ## Install
 
@@ -27,11 +31,21 @@ Restart Codex after installation. You can also keep it project-local under `.age
 ## Requirements
 
 - Bash 3.2 or newer
+- ChatCut plugin and video-editing skills
+- HyperFrames CLI and skills
 - FFmpeg (`ffmpeg` and `ffprobe`)
 - `jq`
 - Standard macOS or Unix tools including `shasum`, `sed`, and `grep`
 
 ## Quick start
+
+Check the required environment first:
+
+```bash
+bash skills/douyin-video-workflow/scripts/check-environment.sh
+```
+
+If anything is missing, the Skill must ask before installing and must not generate a fallback video.
 
 ```bash
 bash skills/douyin-video-workflow/scripts/new-video-project.sh \
