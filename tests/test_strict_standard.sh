@@ -31,10 +31,16 @@ grep -Fq 'READY' "$TMP/ready.out"
 
 grep -Fq 'ChatCut is mandatory' "$SKILL/SKILL.md"
 grep -Fq 'HyperFrames is mandatory' "$SKILL/SKILL.md"
-grep -Fq 'Ask the user whether to install' "$SKILL/SKILL.md"
 grep -Fq 'Do not create a fallback render' "$SKILL/SKILL.md"
 grep -Fq 'Static PNG slides joined with FFmpeg are prohibited' "$SKILL/SKILL.md"
-grep -Fq 'within 3 frames' "$SKILL/references/workflow.md"
+grep -Fq '1.5–2.5 seconds' "$SKILL/references/workflow.md"
+grep -Fq '0.8 seconds' "$SKILL/references/workflow.md"
+grep -Fq 'one primary visual focus' "$SKILL/references/workflow.md"
+grep -Fq 'minimal substitution' "$SKILL/references/workflow.md"
+grep -Fq 'Main subject is only implied or too small' "$SKILL/references/feedback-routing.md"
+grep -Fq 'Original user wording / reference' "$SKILL/assets/templates/ITERATION_FEEDBACK.md"
+grep -Fq 'Scan the surrounding 2–3 seconds' "$SKILL/assets/templates/ITERATION_FEEDBACK.md"
+grep -Fq '待复现' "$SKILL/assets/templates/ITERATION_FEEDBACK.md"
 grep -Fq 'SFX evidence' "$SKILL/assets/templates/VERIFICATION.md"
 
 echo 'strict production standard: PASS'

@@ -4,6 +4,9 @@
 - Current stage: brief
 - Accepted version:
 - Next action:
+- Canonical main subject:
+- Current voice / narration status:
+- Platform / compliance status:
 
 ## Stage evidence
 
@@ -11,6 +14,7 @@
 - [ ] Sources and facts
 - [ ] Script
 - [ ] Narration and timing
+- [ ] Opening hook and full subject reveal
 - [ ] Materials and storyboard
 - [ ] Edit and sound
 - [ ] ChatCut editable timeline evidence
