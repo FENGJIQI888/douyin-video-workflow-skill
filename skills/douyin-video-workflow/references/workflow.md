@@ -1,109 +1,121 @@
-# Narrated Short-Video Workflow
+# 口播短视频完整工作流
 
-## Contents
+## 目录
 
-1. Project modes
-2. Production stages
-3. Recut boundaries
-4. Completion gates
+1. 项目模式
+2. 制作阶段
+3. 重剪边界
+4. 完成门槛
 
-## Project modes
+## 项目模式
 
-- `new`: create a project from a manuscript, link, or source package.
-- `continue`: resume the first incomplete stage recorded in `PROJECT_STATE.md`.
-- `recut`: return to the smallest stage affected by feedback.
-- `substitute`: replace a subject or term while preserving approved structure, teaching points, rhythm, and unrelated scenes.
-- `rebuild`: recheck facts and rebuild the script only when the user requests a new work or the factual foundation changed.
-- `publish`: assemble final video, cover, copy, disclosures, and verification.
-- `cleanup`: inventory candidates and request approval before deletion.
+- `new`：从文稿、链接或素材包新建项目。
+- `continue`：从 `PROJECT_STATE.md` 中记录的首个未完成阶段继续。
+- `recut`：回到受反馈影响的最小阶段。
+- `substitute`：替换主体或术语，同时保留已确认的结构、教学要点、节奏和无关镜头。
+- `rebuild`：仅在用户要求制作新作品或事实基础发生变化时，重新核验事实并重写文稿。
+- `publish`：整理最终视频、封面、文案、提示语和验收材料。
+- `cleanup`：盘点候选文件，获得批准后再删除。
 
-## Production stages
+## 制作阶段
 
-Before stage 0, run `scripts/check-environment.sh`. If it reports a missing dependency, stop and ask the user whether to install it. Do not install without approval and do not generate a downgraded video.
+进入第 0 阶段前，运行 `scripts/check-environment.sh`。如提示缺少依赖，应停止并询问用户是否安装。未经确认不得安装，也不得生成降级版视频。
 
-### 0. Brief and subject lock
+### 0. 简报与主体锁定
 
-Lock the audience, one main subject, promise, aspect ratio, duration, source type, and deliverables. Write the canonical subject phrase exactly as it should appear in narration, captions, titles, cover, and publish copy. Create `PROJECT_BRIEF.md` and `PROJECT_STATE.md`.
+一次问齐并锁定受众、唯一主体、画幅比例、时长档位、一句话主张、互动目标、来源类型和交付物。写下标准主体名称，并确保它在旁白、字幕、标题、封面和发布文案中完全一致。创建 `PROJECT_BRIEF.md` 和 `PROJECT_STATE.md`。所有收到的用户／来源素材立即复制到本期 `assets/user/` 或 `assets/source/`，并在 `SOURCE_AND_FACTS.md` 记录 SHA-256、来源 URL 与获取时间；项目文档不得引用临时目录或工作树路径。
 
-Decide whether the request is a minimal substitution or a new creation. When the user says “replace A with B and keep everything else,” preserve the approved structure, teaching points, materials, rhythm, and unrelated narration. Change only subject-dependent wording, facts, visuals, captions, voice segments, and motion. If the boundary is ambiguous, restate the intended preservation boundary in one sentence before execution.
+判断请求属于最小替换还是新建创作。用户说“把 A 改成 B，其他不变”时，应保留已确认的结构、教学要点、素材、节奏和无关旁白；仅修改依赖主体的表述、事实、画面、字幕、音频片段和动效。边界不清晰时，执行前用一句话复述预期保留范围。
 
-### 1. Sources and facts
+### 1. 来源与事实
 
-Separate facts, opinions, and methods. Verify changing claims with current primary sources. Record access restrictions and attribution in `SOURCE_AND_FACTS.md`.
+区分事实、观点和方法。用当前一手来源核验会变化的主张。在 `SOURCE_AND_FACTS.md` 中记录访问限制和署名信息。
 
-For a link or article, create a Chinese working summary before scripting. Preserve the source claim separately from the creator's practical interpretation. Do not turn an article's anecdote, model availability, pricing, or release timing into an unqualified fact.
+处理链接或文章时，写稿前先形成中文工作摘要。将来源原始主张与创作者的实操解读分开保存。不得把文章个案、模型可用性、价格或发布时间写成没有限定的事实。
 
-### 2. Script
+### 2. 口播文稿
 
-Use hook, problem, mechanism, example or method, conclusion, and call to action. Put a tangible hook in the first three seconds; state the exact main subject in full within the first 12 seconds. Make the viewer feel the promise before explaining the method. Write `SCRIPT.md`.
+采用钩子、问题、机制、案例或方法、结论和行动引导的结构。前 3 秒放入可感知的钩子；前 12 秒内完整说出和展示主体名称。先让观众感到承诺成立，再解释方法。写入 `SCRIPT.md`。
 
-Use short spoken sentences with one idea each. Give list keywords distinct spoken landings. Resolve one consistent pronunciation for Chinese and English names. End with a concrete interaction question.
+使用一句一个观点的短口语句。列表关键词要有清晰的口播落点。凡是画面需要出现内容或音效需要落下的位置，都在正文用 `『』` 标记关键词，并在 `MATERIAL_TO_SCRIPT_MAP.md` 建立映射。中英文名称统一读法。结尾给出具体的互动问题。正文必须落在 `SKILL.md` 的时长字数预算内。
 
-### 3. Narration
+用户回复固定口令 `文稿确认` 后才进入配音；此前禁止生成配音、风格板、时间线、样片或成片。文稿发生实质修改时，回到本阶段重新确认。
 
-Prefer one continuous narration generation for one speaker. If chunking is unavoidable, hold voice, model, speed, and performance settings constant, then listen across every join.
+### 3. 配音
 
-If the voice is judged robotic, audition alternative voices first. Change only narration and dependent timing after the user chooses a voice; do not recut visuals prematurely.
+优先让同一说话人一次性生成连续旁白。若不得不分段，保持音色、模型、速度和表现设置一致，并逐一听检所有拼接点。
 
-### 4. Audio clock
+若声音被认为“太机器人”，先试听替代音色。用户选定后，只改旁白及依赖其时间的内容；不要过早重剪画面。
 
-Record narration start, end, semantic-block boundaries, keyword timestamps, caption timing, SFX timing, motion completion timing, and 30fps frame numbers. Do not lock motion before narration is accepted. Keep motion within 3 frames, captions within 100ms, and unintended mid-video silence below 0.8 seconds. Typical intentional pauses should be about 0.15–0.5 seconds.
+用户试听前先完成解码、档位时长与 0.8 秒非刻意静音机器预检。用户回复 `旁白确认` 后，将文件名加 `VO_LOCKED_DO_NOT_TRIM`，把音频 SHA-256、总帧数、音色和语速写入 `PROJECT_STATE.md`。此后禁止裁剪、拆分或变速，只允许不改变时序的整体增益调整。
 
-### 5. Materials
+### 4. 音频主时钟
 
-Prioritize user material, official evidence, real workflow artifacts, reliable public material, generated illustration, then authored graphics. Record every choice in `MATERIAL_TO_SCRIPT_MAP.md`.
+旁白锁定后立即运行 `extract-anchors.sh`，把文稿 `『』` 标记与 ChatCut 词级时间合成为 `keyword_anchors.json`。此文件是分镜帧区间、HyperFrames 入场帧和 ChatCut SFX cue 的唯一对时数据源；禁止各自手摆另一套时间。音频 SHA-256 变化时全部锚点作废。完整输入输出格式见[关键词锚点规范](keyword-anchors.md)。
 
-Every material must answer which spoken sentence it proves or explains. Reject decorative material that cannot be mapped. Generated illustrations must never impersonate official interfaces, customer data, cases, or news evidence.
+记录旁白起止、语义块边界、关键词时间戳、字幕时间、音效时间、动效完成时间和 30fps 帧号。旁白确认前不得锁定动效。动效误差控制在 3 帧内，字幕误差控制在 100ms 内，非刻意的中段静音不得超过 0.8 秒；常规刻意停顿约为 0.15–0.5 秒。
 
-### 6. Storyboard and edit
+### 5. 素材
 
-Build the editable narration, captions, sound design, and export timeline in ChatCut. Build typography, diagrams, process animation, and keyword-timed motion in HyperFrames. Give each scene a spoken purpose. Keep titles, evidence, explanation, and captions in separate safe zones. Explain foreign-language interfaces with Chinese summaries, callouts, crops, or animated guidance.
+素材优先级依次为：用户素材、官方证据、真实工作流产物、可靠公开素材、生成示意图、原创图形。每一项选择均记录在 `MATERIAL_TO_SCRIPT_MAP.md`。
 
-For every list or process, begin with an empty container. Reveal each item on its corresponding spoken keyword with a deliberate HyperFrames entrance and a ChatCut SFX cue. Keep the spoken keyword, motion entrance, and SFX hit aligned within 3 frames. Never reveal later items early.
+每份素材都必须说明它证明或解释哪一句口播。拒绝无法映射的装饰性素材。生成示意图绝不能伪装成官方界面、客户数据、案例或新闻证据。
 
-Keep the main subject visually present where it matters: the opening, first definition, and the moment the speaker names it. A small persistent label never substitutes for a full subject reveal.
+### 6. 分镜与剪辑
 
-Create one effective visual event every 1.5–2.5 seconds. An effective event must add understanding, evidence, or emotion rather than decorative movement. Give every scene one primary visual focus, emphasized through size, position, color, motion, and sound. Do not treat enlarged captions as the primary visual.
+在 ChatCut 中制作可编辑的旁白、字幕、音效设计和导出时间线。在 HyperFrames 中制作文字排版、图解、流程动画和按关键词定时的动效。每个镜头都要服务于一句口播。标题、证据、解释和字幕放在不同安全区。通过中文摘要、标注、裁切或动画引导解释外语界面。
 
-### 7. Risk preview
+每个列表或流程都从空容器开始。在对应口播关键词出现时，才用明确设计的 HyperFrames 入场和 ChatCut 音效展示该项。口播关键词、动效入场和音效落点的误差不得超过 3 帧。不得提前展示后续项目。
 
-Preview the opening, dense lists, complex processes, scene boundaries, and previously reported problem areas before rendering the full video.
+在关键位置保持主体的视觉存在：开场、首次定义，以及说话人提到它的瞬间。持续存在的小标签永远不能替代完整的主体揭示。
 
-### 8. Sound and render
+每 1.5–2.5 秒创建一个有效视觉事件。有效事件必须增加理解、证据或情绪，而非装饰性移动。每个镜头只保留一个主视觉重点，并通过大小、位置、颜色、动效和声音突出；不得把放大的字幕当作主视觉。
 
-Use sound effects for the opening landing, subject reveal, material entrances, every list item, transitions, warnings, completion events, conclusion, and CTA. Keep narration intelligible. For an attention-focused opener, use a short impact, rise, or whoosh only where the visual lands; do not turn the whole first sentence into an effects demo. Keep ordinary cues roughly 14–18dB below narration peaks. Target about -16 LUFS integrated loudness and no more than -1.5dBTP true peak. Confirm that every `SFX_PLAN.md` cue exists in both the ChatCut timeline and final mix. Save new material versions instead of overwriting accepted files. Do not use static PNG slides joined with FFmpeg, Python/Pillow presentation frames, or simple zoompan as the primary video implementation.
+### 7. 风格板与风险样片
 
-### 9. Compliance and technical checks
+先交付 3–5 张静态风格板，覆盖开场、主体揭示、列表与结论；再真实渲染开场 10 秒样片，带首个音效落点，并同时交付分镜／素材方案。样片未通过前，所有试错只能发生在该短样片和其他被点名的高风险片段。
 
-Use the current platform AIGC declaration flow and add a visible disclosure when required. Check current official sources for changing factual claims; scope capability claims to supported plans, regions, permissions, or examples. Add a non-endorsement/source note where official screenshots or third-party brands appear. Check layout, captions, contrast, cover copy, H.264/AAC encoding, resolution, frame rate, full decode, silence, loudness, true peak, narration continuity, and the final frame. Record ChatCut evidence, HyperFrames evidence, keyword timing, and SFX evidence. A contact sheet checks composition and density only; it never replaces waveform and synchronization review.
+用户回复固定口令 `样片确认` 后才允许整片渲染。全片渲染前同时预览密集列表、复杂流程、镜头边界和此前反馈的问题区域。
 
-### 10. Publish package
+### 8. 音效与渲染
 
-Deliver the final video, a finished 3:4 cover, final title and copy, requested topics, AIGC/platform disclosures, source notes, and verification evidence. Use a new filename for every accepted export.
+开场落点、主体揭示、素材入场、每个列表项、转场、警示、完成事件、结论和行动引导均使用音效。保持旁白清晰可懂。强调注意力的开场，仅在画面落点使用短促冲击、上扬或划过音效；不要把整句开场变成音效演示。普通提示音约低于旁白峰值 14–18dB。目标整体响度约为 -16 LUFS，真实峰值不高于 -1.5dBTP。确认 `SFX_PLAN.md` 中的每个音效点，同时存在于 ChatCut 时间线和最终混音中。内容修改时保存新版本，不覆盖已确认文件。不得以 FFmpeg 拼接静态 PNG 幻灯片、Python/Pillow 演示帧或简单缩放平移作为主要视频实现。
 
-## Recut boundaries
+### 9. 合规与技术检查
 
-- Copy or cover feedback: change only the publish package.
-- “Hook is weak”: change opening wording, opening visual, and first-three-second sound design; preserve later accepted scenes.
-- “Main subject is missing”: add or strengthen full subject reveals; do not rewrite the whole script unless the terminology itself is wrong.
-- Terminology correction: update every public-facing text occurrence before export.
-- Voice feedback: audition then replace narration; rebuild only timing-dependent scenes, captions, and sound cues.
-- Sound feedback: change sound design and mix; preserve accepted narration and visuals.
-- Material or motion feedback: preserve accepted script and narration when possible.
-- “Replace A with B; keep the rest”: perform minimal substitution; preserve approved structure, general teaching content, rhythm, and unrelated scenes.
-- Narration wording or speed: rebuild all dependent timing, captions, motion, and sound cues.
-- Factual, platform, or moderation risk: return to sources, claims, title, disclosures, and compliance before republishing.
+使用平台当前的 AIGC 声明流程，并在要求时添加可见提示。对会变化的事实主张，检查当前官方来源；能力主张需按支持的套餐、地区、权限或示例限定。在出现官方截图或第三方品牌处，加上非背书／来源说明。检查版式、字幕、对比度、封面文案、H.264/AAC 编码、分辨率、帧率、完整解码、静音、响度、真实峰值、旁白连续性和最终帧。记录 ChatCut 证据、HyperFrames 证据、关键词时间和音效证据。缩略图拼图只能检查构图与密度，绝不能替代波形和同步检查。
 
-See [feedback-routing.md](feedback-routing.md) for the working table used to convert a user's plain-language feedback into the smallest safe revision.
+新项目统一运行 `verify-episode.sh`，证据写入 `verify/<当前候选版本>/`。它必须核验 H.264/AAC、30fps、声明分辨率、时长区间、完整解码、-16±1 LUFS、真峰值不高于 -1.5dBTP、0.8 秒静音清单、锚点误差与 SFX 完整性，并检查 `PROJECT_STATE.md` 的唯一候选版本、交付勾选和更新时间。`COMPLIANCE_CHECKLIST.md` 是唯一合规清单，`PUBLISH_PACKAGE.md` 只引用其完成状态。
 
-## Completion gates
+全部机器硬门通过后交给用户看完整片。只有用户回复 `终版确认`，才允许进入发布包复制。
 
-- Artifact existence is not enough; update `PROJECT_STATE.md` with evidence.
-- A final video must contain readable video and audio streams and pass full decode.
-- A final video must have an editable ChatCut timeline and HyperFrames composition or rendered motion-layer source.
-- Every narration-bound list item must have a spoken-keyword timestamp, HyperFrames entrance timestamp, ChatCut SFX timestamp, and measured error within 3 frames.
-- Every planned sound effect must be audible in the final mix and traceable to the ChatCut timeline.
-- Static-slide, presentation-style, or simple zoompan output cannot pass the visual-production gate.
-- Review feedback around the named moment, the surrounding 2–3 seconds, and the whole video for the same issue before closing it.
-- A publish handoff is incomplete if any explicitly requested video, copy, cover, or evidence item is missing.
-- Final acceptance is not deletion authorization.
+### 10. 发布包
+
+交付最终视频、完成的 3:4 封面、最终标题与文案、用户要求的话题、AIGC／平台提示语、来源说明和验收证据。每次确认导出均使用新文件名。发布动作与平台 AIGC 声明勾选始终由用户手动完成。
+
+## 重剪边界
+
+- 文案或封面反馈：只修改发布包。
+- “钩子太弱”：修改开场表述、开场画面和前 3 秒音效设计；保留后续已确认镜头。
+- “主体没有出现”：补充或强化完整主体揭示；除非术语本身有误，否则不重写整篇文稿。
+- 术语修正：导出前更新全部面向公众的文字。
+- 音色反馈：先试听，再替换旁白；只重建依赖时间的镜头、字幕和音效点。
+- 音效反馈：修改音效设计和混音；保留已确认的旁白与画面。
+- 素材或动效反馈：尽可能保留已确认的文稿和旁白。
+- “A 改成 B，其他保留”：只做最小替换；保留已确认的结构、通用教学内容、节奏和无关镜头。
+- 旁白措辞或语速：重建所有依赖的时间、字幕、动效和音效点。
+- 事实、平台或审核风险：重新回到来源、主张、标题、提示语和合规检查后再发布。
+
+参阅[迭代反馈路由表](feedback-routing.md)，将用户的自然语言反馈转为最小且安全的修改。
+
+## 完成门槛
+
+- 仅有产物文件并不够；必须在 `PROJECT_STATE.md` 中更新证据。
+- 最终视频必须含可读取的视频与音频流，并完整解码通过。
+- 最终视频必须有可编辑的 ChatCut 时间线，以及 HyperFrames 合成工程或已渲染动效层源文件。
+- 每个与旁白绑定的列表项，都必须记录口播关键词时间戳、HyperFrames 入场时间戳、ChatCut 音效时间戳，以及不超过 3 帧的测量误差。
+- 每个计划内音效都必须在最终混音中听得到，并能追溯到 ChatCut 时间线。
+- 静态幻灯片、演示文稿式画面或简单缩放平移输出，不能通过视觉制作门槛。
+- 关闭反馈前，检查被点名时刻、前后 2–3 秒以及整条视频是否存在同类问题。
+- 缺少任何明确要求的视频、文案、封面或证据项，发布交接即不完整。
+- 最终确认不等于授权删除。

@@ -1,4 +1,4 @@
 # Sound-Effects Plan
 
-| Time | Spoken cue | Sound | Purpose | Level |
-|---|---|---|---|---|
+| Anchor ID | Anchor frame | Spoken cue | ChatCut cue | Purpose | Level | Measured frame | Error |
+|---|---:|---|---|---|---|---:|---:|

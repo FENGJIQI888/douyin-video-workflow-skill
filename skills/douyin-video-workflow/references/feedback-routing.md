@@ -1,21 +1,22 @@
-# Feedback Routing
+# 迭代反馈路由表
 
-Use this table after each user review. Record the exact feedback in `ITERATION_FEEDBACK.md`, then change only the smallest affected layer.
+每次用户审阅后使用此表。先在 `ITERATION_FEEDBACK.md` 中记录原始反馈，再只修改最小受影响层。
 
-| User says | Diagnose | Change now | Preserve |
+| 用户反馈 | 问题判断 | 立即修改 | 必须保留 |
 |---|---|---|---|
-| “开头没有钩子” | Promise arrives too late or has no landing event | Rewrite/retime 0–3 seconds; add one visual landing and restrained SFX | Later accepted script and scenes |
-| “主题没有出现” | Main subject is only implied or too small | Add full subject card in first 12 seconds and at first spoken mention | Core structure and narration unless wording is wrong |
-| “词写错了” | Canonical terminology drifted | Update all public text in one pass | Timing if the spoken wording is unchanged |
-| “声音太机器人” | Voice identity or delivery is unsuitable | Audition 2–4 voices; replace after user selection | Script; rebuild only timing-dependent layers |
-| “参考这个音效” | Sound density/rhythm lacks editorial logic | Map opening, transition, list, warning, and completion events; use library SFX first | Approved voice and visuals |
-| “加音效拉住前三秒” | Opener lacks auditory landing | Use a short impact/click, rise, and/or whoosh around actual visual events | Narration intelligibility |
-| “封面按这个参考” | Cover hierarchy or style needs correction | Make a new 3:4 cover; lock exact copy and dominant subject | Final video |
-| “视频违规了” | Possible claim, disclosure, source, brand, or AI-label risk | Audit title, claims, AIGC declaration, visible label, sources, and brand context | Accepted educational core where defensible |
-| “画面太空、素材不足” | Material mapping or storyboard density | Add directly mapped evidence, workflow artifacts, interfaces, recordings, or explanatory graphics | Accepted script and narration |
-| “文字互相遮挡” | Layer state or layout | Fix exit, entrance, safe zones, and readable hold time | Script and narration |
-| “动画和口播不同步” | Keyword timing anchors | Re-anchor HyperFrames motion and ChatCut SFX; inspect prior, landing, and completion frames | Accepted spoken wording |
-| “A 改成 B，其他保留” | Subject-dependent wording and assets | Perform minimal substitution only | Approved structure, general teaching points, rhythm, and unrelated scenes |
-| “某个事实错误” | Source or script claim | Reverify and correct the affected claim and dependent public text | Unrelated scenes and accepted facts |
+| “开头没有钩子” | 承诺出现过晚，或没有明确落点事件 | 重写／重调 0–3 秒；增加一个画面落点和克制的音效 | 后续已确认的文稿与镜头 |
+| “主题没有出现” | 主体只被暗示，或显示得太小 | 在前 12 秒及首次口播提及时加入完整主体卡片 | 核心结构和旁白，除非措辞有误 |
+| “词写错了” | 标准术语发生漂移 | 一次性更新全部公开文字 | 若口播措辞未变，则保留时间安排 |
+| “声音太机器人” | 音色身份或表达方式不合适 | 试听 2–4 个音色；用户选择后再替换 | 文稿；只重建依赖时间的层 |
+| “参考这个音效” | 音效密度／节奏缺少编辑逻辑 | 映射开场、转场、列表、警示和完成事件；优先使用内置音效 | 已确认的音色和画面 |
+| “加音效拉住前三秒” | 开场缺少听觉落点 | 围绕真实画面事件，使用短促冲击／点击、上扬或划过音效 | 旁白清晰度 |
+| “封面按这个参考” | 封面层级或风格需要修正 | 新做一张 3:4 封面；锁定精确文案与主导主体 | 最终视频 |
+| “视频违规了” | 可能存在主张、提示语、来源、品牌或 AI 标识风险 | 审核标题、主张、AIGC 声明、可见标签、来源和品牌语境 | 有依据的已确认教学核心 |
+| “画面太空、素材不足” | 素材映射或分镜密度不足 | 添加直接映射的证据、工作流产物、界面、录屏或解释性图形 | 已确认文稿与旁白 |
+| “文字互相遮挡” | 图层状态或布局有问题 | 修复退出、入场、安全区和可读停留时间 | 文稿与旁白 |
+| “动画和口播不同步” | 关键词时间锚点偏移 | 重新锚定 HyperFrames 动效和 ChatCut 音效；检查前置帧、落点帧和完成帧 | 已确认的口播措辞 |
+| “旁白换了／语速变了” | 锁定音频哈希和全部下游锚点失效 | 回到旁白确认，重新生成 `keyword_anchors.json`、分镜帧、动效与音效时间 | 已确认事实、素材身份与无关视觉方向 |
+| “A 改成 B，其他保留” | 依赖主体的表述与素材 | 仅做最小替换 | 已确认结构、通用教学要点、节奏和无关镜头 |
+| “某个事实错误” | 来源或文稿主张错误 | 重新核验并修正受影响主张及相关公开文字 | 无关镜头和已确认事实 |
 
-Never treat a request for stronger hook, subject visibility, sound, voice, cover, or compliance as authorization to overwrite a prior accepted export.
+不得把“加强钩子、强化主体展示、修改音效、音色、封面或合规”等请求，当作覆盖已确认导出版本的授权。

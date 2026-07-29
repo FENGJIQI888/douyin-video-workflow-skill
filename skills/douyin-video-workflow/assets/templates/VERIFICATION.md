@@ -10,6 +10,10 @@
 - HyperFrames composition or rendered motion source:
 - Keyword timing evidence:
 - SFX evidence:
+- Locked narration SHA-256 matches anchors and ChatCut export:
+- `anchors-diff.md`:
 - Maximum spoken-keyword / motion / SFX error in frames:
 - Static-slide fallback check: prohibited and absent
 - Evidence directory:
+- Current candidate version:
+- `verify-episode.sh` result:

@@ -1,99 +1,135 @@
 ---
 name: douyin-video-workflow
-description: Produce or recut Chinese narrated explainers from a link, article, manuscript, topic, or existing video with a mandatory ChatCut timeline, mandatory HyperFrames keyword motion, synchronized item-by-item SFX, and evidence-based verification. Use for new production, continuing projects, minimal subject substitutions, targeted recuts, voice or sound changes, 3:4 covers, publish packages, cleanup planning, or platform-compliance diagnosis.
+description: 将链接、文章、文稿、主题或已有视频制作或重剪为中文口播讲解视频。适用于新建视频、继续项目、最小范围替换主题、定向重剪、修改音色或音效、制作 3:4 封面、准备发布包、清理规划或诊断平台合规风险；强制使用 ChatCut 时间线、HyperFrames 关键词动效、逐项同步音效与基于证据的验收。
 ---
 
-# Douyin Explainer-Video Workflow
+# 抖音口播讲解视频工作流
 
-Build around an accepted spoken-audio master clock. Enforce one production standard, preserve approved work, and make each feedback-driven change at the smallest affected stage.
+以已确认的口播音频主时钟为核心。统一制作标准，保留已确认内容；每次根据反馈，只修改最小受影响环节。
 
-## Start
+## 开始前
 
-1. Run `bash scripts/check-environment.sh` before creating project artifacts.
-2. If a required tool is missing, report the gap and ask whether to install it. Do not install without approval. Do not create a fallback render.
-3. Read [references/workflow.md](references/workflow.md). For feedback or recuts, also read [references/feedback-routing.md](references/feedback-routing.md).
-4. For an existing project, read `PROJECT_STATE.md`, `SCRIPT.md`, `ITERATION_FEEDBACK.md`, and the latest verification before changing anything.
-5. Detect the requested mode: `new`, `continue`, `recut`, `sound`, `cover`, `publish`, `compliance`, or `cleanup`.
-6. For `new`, run:
+1. 创建项目产物前，运行 `bash scripts/check-environment.sh`。
+2. 若缺少必要工具，说明缺口并询问是否安装。未经确认不得安装，也不得生成降级版成片。
+3. 阅读[完整工作流](references/workflow.md)。收到反馈或需要重剪时，同时阅读[迭代反馈路由表](references/feedback-routing.md)。
+4. 对已有项目，修改前先阅读 `PROJECT_STATE.md`、`SCRIPT.md`、`ITERATION_FEEDBACK.md` 和最新验收记录。
+5. 判断请求模式：`new`（新建）、`continue`（继续）、`recut`（重剪）、`sound`（音效）、`cover`（封面）、`publish`（发布）、`compliance`（合规）或 `cleanup`（清理）。
+6. 新建项目时，运行：
 
 ```bash
 bash scripts/new-video-project.sh --title "<title>" --root "<project-root>" --ratio 9:16 --duration 60
 ```
 
-## Execution contract
+## 四个固定确认点
 
-- Treat final narration as the timing authority. Retiming narration requires retiming scenes, captions, motion, and sound effects.
-- Accept a public link, article, manuscript, or topic as input. Extract/translate first, then separate verified facts from the creator's teaching viewpoint before scripting.
-- Lock one canonical main-subject phrase. Show it in full within the first 12 seconds and at its first spoken mention; never reduce the subject to a decorative corner label.
-- Make the first three seconds earn attention: open with a sharp problem, contrast, or outcome; pair the first visible landing with a restrained sound cue when sound design is in scope.
-- Propagate terminology corrections through the script, captions, on-screen title, cover, filename, and publish copy before export.
-- Record inaccessible, paywalled, or login-only sources. Never invent unavailable content.
-- Map every factual or illustrative asset to current narration in `MATERIAL_TO_SCRIPT_MAP.md`.
-- Distinguish official evidence, user material, public material, generated illustration, and authored graphics.
-- Create a new version for material changes. Never overwrite an accepted render.
-- Prepare a cleanup list first. Delete only after explicit authorization.
-- Treat publishing, external sends, credentials, and account operations as separate authorized actions.
+生产只保留四个人工确认点，用户沉默不等于确认：
 
-## Tool selection
+1. `文稿确认`：时长、画幅、一句话主张、互动目标已写入 `PROJECT_BRIEF.md`；口播正文满足字数预算，全部画面／音效触发词已用 `『』` 标记并映射素材。收到此口令前，禁止生成配音、风格板、样片、时间线或成片。
+2. `旁白确认`：用户听完完整旁白；机器预检已通过。随后把音频标记为 `VO_LOCKED_DO_NOT_TRIM`，记录 SHA-256、总帧数，并立即生成 `keyword_anchors.json`。锁定后禁止裁剪、拆分或变速。
+3. `样片确认`：3–5 张风格板、分镜／素材方案和真实渲染的开场 10 秒样片已审阅；样片包含主体揭示与首个同步音效。收到此口令前，禁止整片渲染。
+4. `终版确认`：`verify-episode.sh` 全绿，用户看完当前唯一候选成片，并确认封面、文案和合规说明。收到此口令后才可复制发布包；发布及 AIGC 声明仍由用户手动执行。
 
-- ChatCut is mandatory for the editable timeline, narration, captions, sound design, and final export.
-- HyperFrames is mandatory for typography, diagrams, process animation, and keyword-timed motion layers.
-- Use FFmpeg for technical evidence, source inspection, and final mixing support; never use it as the primary motion-design tool.
-- Static PNG slides joined with FFmpeg are prohibited as the primary video implementation.
-- Do not substitute Python/Pillow slides, presentation-style stills, or simple zoompan for ChatCut and HyperFrames.
-- If ChatCut or HyperFrames is missing, stop and ask whether to install it. Never silently downgrade.
+所有下游帧号必须来自 `keyword_anchors.json`。完整格式与 ChatCut 归一化导出见[关键词锚点规范](references/keyword-anchors.md)。
 
-## Synchronization contract
+## 时长与字数预算
 
-For every list or multi-step process:
+按已交付的小何 1.04–1.12× 样本校准，中位语速约为 6.1 个可见字母／数字字符每秒；预算按 92% 留停顿余量：
 
-1. Start with the list container empty.
-2. Reveal each item only when its corresponding spoken keyword begins.
-3. Give every item a deliberate HyperFrames entrance animation.
-4. Place one synchronized sound-effect cue on every item entrance in ChatCut.
-5. Keep the spoken keyword, HyperFrames entrance, and ChatCut SFX within 3 frames.
-6. Never display all items before they are spoken.
+| 档位 | 成片允许区间 | 口播正文预算 |
+|---|---:|---:|
+| 30s | 25–35s | 140–196 字符 |
+| 60s | 45–65s | 252–364 字符 |
+| 2min | 100–130s | 560–728 字符 |
+| 3min | 160–200s | 896–1120 字符 |
+| 5min | 270–330s | 1512–1848 字符 |
 
-## Voice, sound, and visual direction
+计数只包含 Unicode 字母和数字，英文按字母计；Markdown、空白和标点不计。超预算先改稿，不以加速旁白或后期裁句解决。校准证据见[语速校准](references/speed-calibration.md)。
 
-- When the user says the voice sounds robotic, identify the current TTS source and offer a short audition of suitable voices before replacing narration. Do not silently switch the speaker.
-- Use the built-in sound-effects library before generating custom sound. Apply sound to editorial events: opening landing, subject reveal, every list step, transitions, warnings, and completion. Do not add effects to filler words.
-- When the user provides a reference video, copy its restraint, rhythm, and density rather than duplicating its exact sounds.
-- For this creator's technical explainers, default to a near-black / warm-orange editorial system only when no different style reference is supplied. Keep one main subject visually dominant.
-- Treat the 3:4 cover as a separate deliverable: the main subject must be legible at thumbnail size; limit it to one dominant title and two short supporting lines.
+## 执行约定
 
-## Compliance before publish
+- 以最终口播为时间基准。重调口播时，必须同步重调镜头、字幕、动效和音效。
+- 可接收公开链接、文章、文稿或主题。先提取与翻译，再在写稿前区分已核实事实与创作者的教学观点。
+- 锁定一个标准主体名称。前 12 秒内及首次口播提到时，都要完整展示；不得把主体缩成角落里的装饰性小标签。
+- 前 3 秒必须抓住注意力：以尖锐问题、反差或结果开场；若包含音效设计，首个画面落点配克制的音效。
+- 导出前，将术语修正同步到文稿、字幕、画面标题、封面、文件名和发布文案。
+- 记录无法访问、付费墙或仅登录可见的来源；不得编造不可获得的内容。
+- 在 `MATERIAL_TO_SCRIPT_MAP.md` 中，把每项事实或示意素材映射到当前口播。
+- 区分官方证据、用户素材、公开素材、生成示意图和原创图形。
+- 内容发生实质修改时，新建版本；绝不覆盖已确认的成片。
+- 先制作清理清单；仅在获得明确授权后删除。
+- 发布、对外发送、凭证和账号操作，均视为需要单独授权的动作。
 
-- Read [references/workflow.md](references/workflow.md) and complete `COMPLIANCE_CHECKLIST.md` before export for a public platform.
-- Verify changing product, release, price, access, and capability claims from current primary sources immediately before publishing. Scope claims by account, permission, region, or plan when relevant.
-- Declare AI-generated visuals or narration with the platform's AIGC control and add a visible disclosure when required. Do not assume MP4 metadata alone is sufficient.
-- Attribute official screenshots and third-party brands as public-page examples; do not imply partnership or official endorsement.
-- Avoid unsupported hot-news titles, universal capability claims, and guarantees. Preserve a source-and-claim record for an appeal if moderation occurs.
+## 工具分工
 
-## Verification
+- ChatCut 强制用于可编辑时间线、旁白、字幕、音效设计和最终导出。
+- HyperFrames 强制用于文字排版、图解、流程动画和按关键词定时的动效层。
+- FFmpeg 仅用于技术验收、素材检查和最终混音辅助；绝不能作为主动效制作工具。
+- 禁止以 FFmpeg 拼接静态 PNG 幻灯片作为主要视频实现。
+- 不得以 Python/Pillow 幻灯片、演示文稿式静帧或简单缩放平移替代 ChatCut 与 HyperFrames。
+- 缺少 ChatCut 或 HyperFrames 时，应停止并询问是否安装；绝不静默降级。
 
-Run the bundled verifier on every final candidate:
+## 同步约定
+
+对于每个列表或多步骤流程：
+
+1. 列表容器开始时必须为空。
+2. 仅当对应口播关键词开始时，才展示该项。
+3. 每一项必须有明确设计的 HyperFrames 入场动画。
+4. 每一项入场时，必须在 ChatCut 中放置一个同步音效点。
+5. 口播关键词、HyperFrames 入场和 ChatCut 音效的误差不得超过 3 帧。
+6. 不得在口播前一次性展示全部项目。
+
+## 音色、音效与视觉方向
+
+- 用户认为声音“太机器人”时，先确认当前 TTS 来源，并提供适合的音色短试听；用户选择前不得自行更换说话人。
+- 先使用内置音效库，再考虑生成自定义音效。音效应落在叙事事件上：开场落点、主体揭示、每个列表步骤、转场、警示和完成；不要给语气词加音效。
+- 用户给出参考视频时，学习其克制感、节奏和密度，不复制其具体声音。
+- 对该创作者的技术讲解片，仅当没有其他风格参考时，默认采用近黑色／暖橙色编辑视觉系统；一个主体必须在画面中最突出。
+- 将 3:4 封面视为独立交付物：缩略图尺寸仍须读清主体；只保留一个主标题与两行简短辅助文字。
+
+## 发布前合规
+
+- 面向公开平台导出前，阅读[完整工作流](references/workflow.md)并完成 `COMPLIANCE_CHECKLIST.md`。
+- 发布前立即从当前一手来源核验会变化的产品、发布、价格、访问与能力主张；必要时按账号、权限、地区或套餐限定表述。
+- 使用平台的 AIGC 声明功能标注 AI 生成画面或旁白；如有要求，添加可见提示。不要认为仅凭 MP4 元数据就足够。
+- 将官方截图和第三方品牌标注为公开页面示例；不得暗示合作或官方背书。
+- 避免没有依据的热点标题、绝对化能力主张和保证性承诺；如遇审核，保留可申诉的来源与主张记录。
+
+## 验收
+
+对每个候选成片运行内置验收脚本：
 
 ```bash
-bash scripts/verify-video.sh final.mp4 verify
+bash scripts/verify-episode.sh <期目录> final.mp4 \
+  --ratio 9:16 --duration-min 45 --duration-max 65 --version V1
 ```
 
-Require readable video and audio streams, a full decode pass, recorded silence and loudness diagnostics, ChatCut editable-project evidence, HyperFrames composition evidence, keyword timing evidence, and SFX evidence. Review the generated report; diagnostics are evidence, not automatic editorial approval.
+新项目必须使用 `verify-episode.sh`；旧项目可继续用 `verify-video.sh` 生成兼容证据。必须具备可读取的视频与音频流、完整解码通过记录、静音与响度诊断记录、ChatCut 可编辑工程证据、HyperFrames 合成工程证据、关键词时间证据和音效证据。审阅生成报告；诊断结果只是证据，不等于自动获得编辑审核通过。
 
-## Publish package
+## 发布包
 
-Prepare:
+准备：
 
-1. Final MP4.
-2. One final title and ready-to-post copy.
-3. A finished 3:4 cover image.
-4. Platform AIGC declaration, disclosures, source notes, and current topics when requested.
-5. Verification evidence.
+1. 最终 MP4。
+2. 一个最终标题和可直接发布的文案。
+3. 一张完成的 3:4 封面图。
+4. 平台 AIGC 声明、提示语、来源说明，以及用户要求时的当前话题。
+5. 验收证据。
 
-Copy a confirmed final video without overwriting prior deliveries:
+复制已确认成片时，不得覆盖过往交付：
 
 ```bash
-bash scripts/publish-video.sh --input final.mp4 --title "<title>" --output-dir "<delivery-directory>"
+bash scripts/publish-video.sh \
+  --input final.mp4 --title "<title>" \
+  --config delivery.conf \
+  --package \
+  --subtitle publish/final.srt \
+  --cover publish/cover.png \
+  --copy PUBLISH_PACKAGE.md \
+  --checklist COMPLIANCE_CHECKLIST.md \
+  --evidence-dir verify/V1
 ```
 
-Do not mark a video complete if the primary visual track is static slides, a main subject is visually absent, a list appears before its spoken cue, an item entrance lacks its synchronized SFX, a planned sound effect is absent from the final mix, the ChatCut timeline is missing, the HyperFrames composition is missing, or a required disclosure, cover, or evidence item is missing. Do not claim completion until every required artifact and check is recorded in `PROJECT_STATE.md`.
+`delivery.conf` 需由所有者先确认真实交付根目录，可从 `delivery.conf.example` 复制后填写。编号扫描顶层三位数开头的文件与目录；完整包输出为 `NNN标题/`。不带 `--package` 的旧版单 MP4 命令继续兼容。
+
+若主视觉轨道是静态幻灯片、主体在画面中缺失、列表早于口播提示出现、项目入场缺少同步音效、计划音效未出现在最终混音中、缺少 ChatCut 时间线、缺少 HyperFrames 合成工程，或缺少必要提示语／封面／证据项，均不得标记视频完成。所有要求的产物和检查均记录进 `PROJECT_STATE.md` 前，不得宣称已完成。
