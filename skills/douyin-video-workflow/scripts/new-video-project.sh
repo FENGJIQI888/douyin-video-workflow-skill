@@ -29,7 +29,7 @@ SAFE_TITLE=$(printf '%s' "$TITLE" | tr -d '\r\n' | sed -E 's#[/:：|&\\]#-#g; s/
 DEST="$ROOT/$SAFE_TITLE"
 [[ ! -e "$DEST" ]] || { echo "destination exists: $DEST" >&2; exit 3; }
 
-mkdir -p "$DEST"/{assets/{user,official,public,generated,audio},timeline,previews,verify,renders,publish}
+mkdir -p "$DEST"/{assets/{user,source,official,public,generated,audio},timeline,previews/{styleboard,opening-10s},verify,renders,publish}
 for template in "$TEMPLATE_DIR"/*.md; do
   name=$(basename "$template")
   sed -e "s/{{TITLE}}/$SAFE_TITLE/g" -e "s/{{RATIO}}/$RATIO/g" -e "s/{{DURATION}}/$DURATION/g" -e "s/{{CREATED_DATE}}/$(date +%F)/g" "$template" > "$DEST/$name"

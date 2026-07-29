@@ -1,4 +1,4 @@
 # Material-to-Script Map
 
-| Narration | Material | Identity | Source | Reason |
-|---|---|---|---|---|
+| Anchor ID | Marked keyword | Narration | Material / motion intent | Identity | Source | SHA-256 | Reason |
+|---|---|---|---|---|---|---|---|

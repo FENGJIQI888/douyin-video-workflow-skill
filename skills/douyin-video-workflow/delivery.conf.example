@@ -1,0 +1,3 @@
+# Copy to a private location or to the workspace root after the owner confirms
+# the exact delivery directory. Do not commit credentials, cookies, or tokens.
+DELIVERY_ROOT="/path/to/confirmed-delivery-root"

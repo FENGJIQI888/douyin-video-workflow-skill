@@ -5,8 +5,8 @@
 - [ ] Ready-to-post copy
 - [ ] Finished 3:4 cover (main subject legible at thumbnail size)
 - [ ] Topics if requested
-- [ ] Platform AIGC declaration selected
-- [ ] Visible disclosure text if required
-- [ ] Source / non-endorsement note for official or third-party interfaces
-- [ ] Appeal evidence: source links, claim map, final disclosure screenshot
+- [ ] `COMPLIANCE_CHECKLIST.md` completed (single compliance authority)
+- [ ] Disclosure / source / appeal text copied from the approved compliance checklist
 - [ ] Verification evidence
+- [ ] User replied `终版确认`
+- [ ] Platform publish and AIGC declaration remain manual

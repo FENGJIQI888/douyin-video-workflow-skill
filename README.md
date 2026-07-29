@@ -15,6 +15,9 @@ The repository contains no personal media, credentials, provider keys, or fixed 
 - ChatCut editable timeline as a completion gate
 - HyperFrames keyword-timed motion as a completion gate
 - Item-by-item entrances with synchronized sound effects within three frames
+- Four fixed user gates: script, narration, opening sample, and final review
+- Machine-readable `keyword_anchors.json` as the only downstream timing source
+- One-command episode verification for codecs, resolution, frame rate, decode, loudness, state, anchors, and SFX coverage
 - Fail-closed environment checks with user-approved installation only
 
 ## Install
@@ -58,8 +61,20 @@ bash skills/douyin-video-workflow/scripts/new-video-project.sh \
 Verify a final candidate:
 
 ```bash
-bash skills/douyin-video-workflow/scripts/verify-video.sh final.mp4 verify
+bash skills/douyin-video-workflow/scripts/verify-episode.sh \
+  /path/to/episode /path/to/final.mp4 \
+  --ratio 9:16 --duration-min 45 --duration-max 65 --version V1
 ```
+
+`verify-video.sh` remains available for legacy projects. New projects use
+`extract-anchors.sh`, `check-anchors.sh`, and `verify-episode.sh`; see
+`references/keyword-anchors.md` for the normalized ChatCut JSON contracts.
+
+After the owner confirms the delivery root, copy `delivery.conf.example` to a
+private `delivery.conf` and use `publish-video.sh --package` to create one
+non-overwriting `NNNTitle/` directory containing the MP4, SRT, cover, publish
+copy, compliance checklist, and verification evidence. Existing numbered files
+and directories both participate in sequence allocation.
 
 Run repository checks:
 
